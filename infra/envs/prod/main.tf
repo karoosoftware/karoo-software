@@ -71,6 +71,17 @@ module "route53" {
   record_name    = "www.karoosoftware.co.uk"
 }
 
+resource "aws_route53_record" "apex_txt" {
+  zone_id = "Z09113681C7TM2UX7F2CQ"
+  name    = "karoosoftware.co.uk"
+  type    = "TXT"
+  ttl     = 300
+  records = [
+    "v=spf1 include:amazonses.com ~all",
+    "google-site-verification=3QDc06ODujwd9NuLkvHqAiE_ngPLHIh05D8CX1ZQ8ng",
+  ]
+}
+
 module "secrets_manager" {
   source      = "../../modules/secrets_manager/1.0.0"
   environment = var.environment
