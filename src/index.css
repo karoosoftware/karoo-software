@@ -2,4 +2,132 @@
 @tailwind components;
 @tailwind utilities;
 
-/* You can add custom styles here if needed */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 50;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+  background: #111827;
+  overflow-x: hidden;
+}
+
+.page-shell {
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(236, 145, 49, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 92% 8%, rgba(88, 28, 135, 0.55), transparent 50%),
+    linear-gradient(160deg, #111827 0%, #581c87 48%, #312e81 100%);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(17, 24, 39, 0.45));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.phone-cluster {
+  position: relative;
+  width: min(100%, 420px);
+  height: 480px;
+  margin-inline: auto;
+}
+
+.device-shell {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2.35rem;
+  padding: 5px;
+  background: linear-gradient(160deg, #3f3f46, #09090b 42%, #18181b);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+.device-shell img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2rem;
+}
+
+.device-left,
+.device-right {
+  top: 48px;
+  width: 168px;
+  opacity: 0.92;
+}
+
+.device-left {
+  left: 0;
+  transform: rotate(-11deg) translateY(12px);
+  z-index: 1;
+}
+
+.device-right {
+  right: 0;
+  transform: rotate(11deg) translateY(12px);
+  z-index: 1;
+}
+
+.device-center {
+  left: 50%;
+  top: 8px;
+  width: 210px;
+  transform: translateX(-50%);
+  z-index: 3;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(236, 72, 153, 0.18);
+}
+
+@media (max-width: 639px) {
+  .phone-cluster {
+    height: 430px;
+  }
+
+  .device-left,
+  .device-right {
+    width: 132px;
+    top: 64px;
+  }
+
+  .device-center {
+    width: 176px;
+  }
+}
